@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meets &amp; PBs — Milan Arvind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="meets.css"/>
+ 
+</head>
+<body>
+
+  <canvas id="waterCanvas"></canvas>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <main class="container">
+    <header class="page-header">
+      <div>
+        <div class="badge">
+          <span class="dot"></span>
+          <span>05 &bull; Racing &amp; Results Hub</span>
+        </div>
+        <h1>Meets &amp; PBs</h1>
+        <p class="subtitle">Track upcoming races, compare completed swims against targets, and view all-time personal bests.</p>
+      </div>
+    </header>
+
+    <section class="summary-strip" aria-label="Meet Stats">
+      <div class="stat-pill">
+        <div class="stat-label">Upcoming Meets</div>
+        <div class="stat-value" id="statUpcoming" style="color: var(--cyan);">0</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-label">Completed Meets</div>
+        <div class="stat-value" id="statCompleted" style="color: #d8b4fe;">0</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-label">All-Time PB Events</div>
+        <div class="stat-value" id="statPbs" style="color: var(--gold);">0</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-label">Total Races Logged</div>
+        <div class="stat-value" id="statRaces" style="color: var(--emerald);">0</div>
+      </div>
+    </section>
+
+    <section class="glass-panel pb-panel" aria-label="All-Time Personal Bests">
+      <div class="panel-head-row">
+        <div>
+          <h2 class="panel-title">All-Time Personal Bests</h2>
+          <p class="panel-desc">Automatically calculated from your fastest completed meet times for each event and course.</p>
+        </div>
+        <div class="course-tabs" id="pbCourseFilter">
+          <button type="button" class="tab-btn active" data-course="all">All</button>
+          <button type="button" class="tab-btn" data-course="50m">50m LC</button>
+          <button type="button" class="tab-btn" data-course="25m">25m SC</button>
+        </div>
+      </div>
+      <div class="pb-grid" id="pbGrid"></div>
+    </section>
+
+    <form class="glass-panel" id="meetForm">
+      <div class="panel-head-row" style="margin-bottom: 1.1rem;">
+        <div>
+          <h2 class="panel-title" id="formHeading">Add New Championship / Meet</h2>
+          <p class="panel-desc">Choose Upcoming to enter seed &amp; aim/goal times, or Completed to log swam times and auto-detect PBs.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field span-2">
+          <label for="meetName">Championship / Meet Name</label>
+          <input type="text" id="meetName" required placeholder="e.g. Regional Age Group Championships" />
+        </div>
+        <div class="field">
+          <label for="meetLocation">Location</label>
+          <input type="text" id="meetLocation" placeholder="e.g. Maputo / Nelspruit" />
+        </div>
+        <div class="field">
+          <label for="meetDate">Date</label>
+          <input type="date" id="meetDate" required />
+        </div>
+        <div class="field">
+          <label for="meetCourse">Course</label>
+          <select id="meetCourse">
+            <option value="50m">50m (Long Course)</option>
+            <option value="25m">25m (Short Course)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-grid" style="grid-template-columns: 240px 1fr; margin-bottom: 1.3rem;">
+        <div class="field">
+          <label for="meetStatus">Meet Status</label>
+          <select id="meetStatus">
+            <option value="upcoming">Upcoming</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="meetNotes">Notes (Optional)</label>
+          <input type="text" id="meetNotes" placeholder="Warm-up notes, tapering, finals qualification, etc." />
+        </div>
+      </div>
+
+      <div class="events-builder-head">
+        <label style="margin:0;">Events in this Championship (Choose Event, Seed Time &amp; Aim/Goal Time)</label>
+        <button type="button" class="btn-add-row" id="addEventRowBtn">+ Add Event</button>
+      </div>
+
+      <div class="event-rows" id="eventRows"></div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" id="cancelEditBtn" style="display:none;">Cancel Edit</button>
+        <button type="button" class="btn-secondary" id="resetFormBtn">Clear</button>
+        <button type="submit" class="btn-primary" id="saveMeetBtn">Save Meet</button>
+      </div>
+    </form>
+
+    <section class="glass-panel" aria-label="Upcoming Meets">
+      <div class="panel-head-row">
+        <div>
+          <h2 class="panel-title">Upcoming Meets</h2>
+          <p class="panel-desc">Your planned events, seed times, and aim/goal times.</p>
+        </div>
+      </div>
+      <div class="meets-grid" id="upcomingList"></div>
+    </section>
+
+    <section class="glass-panel" aria-label="Completed Meets">
+      <div class="panel-head-row">
+        <div>
+          <h2 class="panel-title">Completed Meets</h2>
+          <p class="panel-desc">Actual swam times, difference from your aim/goal times, and automatic PB flags.</p>
+        </div>
+      </div>
+      <div class="meets-grid" id="completedList"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+   <script src="meets.js"></script>
+</body>
+</html>

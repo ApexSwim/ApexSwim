@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health &amp; Nutrition Log — Milan Arvind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="nutrition.css"/>
+  
+</head>
+<body>
+
+  <canvas id="waterCanvas"></canvas>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <main class="container">
+    <header class="page-header">
+      <div>
+        <div class="badge">
+          <span class="dot"></span>
+          <span>04 &bull; Health, Fuel &amp; Hydration</span>
+        </div>
+        <h1>Health &amp; Nutrition</h1>
+        <p class="subtitle">Editable daily targets, fast ingredient logging, quick water tracking, and sleep recovery.</p>
+      </div>
+      <button type="button" class="cant-log-btn" id="couldntLogBtn">
+        <span>&#10005;</span>
+        <span>Couldn't Log Today</span>
+      </button>
+    </header>
+
+    <!-- Editable Daily Targets + Live Hydration Tracker -->
+    <section class="glass-panel targets-panel" aria-label="Daily Targets">
+      <div class="panel-head-row">
+        <div>
+          <h2 class="panel-title">Daily Targets (Change Anytime)</h2>
+          <p class="panel-desc">Adjust your daily protein, carbs, and water goals right in the boxes—they save automatically.</p>
+        </div>
+      </div>
+
+      <div class="targets-grid">
+        <!-- Protein Target -->
+        <div class="target-card">
+          <div class="target-top">
+            <span class="target-name protein-color">Protein</span>
+            <div class="target-input-wrap">
+              <input type="number" id="goalProtein" class="target-input" min="0" step="5" value="130" />
+              <span class="unit-tag">g</span>
+            </div>
+          </div>
+          <div class="target-numbers" id="proteinStatus">0 <span>/ 130 g</span></div>
+          <div class="progress-track">
+            <div class="progress-fill fill-protein" id="proteinBar"></div>
+          </div>
+        </div>
+
+        <!-- Carbs Target -->
+        <div class="target-card">
+          <div class="target-top">
+            <span class="target-name carbs-color">Carbohydrates</span>
+            <div class="target-input-wrap">
+              <input type="number" id="goalCarbs" class="target-input" min="0" step="10" value="320" />
+              <span class="unit-tag">g</span>
+            </div>
+          </div>
+          <div class="target-numbers" id="carbsStatus">0 <span>/ 320 g</span></div>
+          <div class="progress-track">
+            <div class="progress-fill fill-carbs" id="carbsBar"></div>
+          </div>
+        </div>
+
+        <!-- Water Hydration Target -->
+        <div class="target-card">
+          <div class="target-top">
+            <span class="target-name water-color">Hydration</span>
+            <div class="target-input-wrap">
+              <input type="number" id="goalWater" class="target-input" min="0" step="250" value="3500" />
+              <span class="unit-tag">ml</span>
+            </div>
+          </div>
+          <div class="target-numbers" id="waterStatus">0 <span>/ 3500 ml</span></div>
+          <div class="progress-track">
+            <div class="progress-fill fill-water" id="waterBar"></div>
+          </div>
+          <div class="water-actions">
+            <button type="button" class="water-btn" id="add250Btn">+250ml</button>
+            <button type="button" class="water-btn" id="add500Btn">+500ml</button>
+            <button type="button" class="water-btn subtle" id="sub250Btn">-250ml</button>
+            <button type="button" class="water-btn subtle" id="resetWaterBtn">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Food & Recovery Form -->
+    <form class="glass-panel" id="healthForm">
+      <h2 class="panel-title">Log Today's Meals &amp; Recovery</h2>
+      <p class="panel-desc">Tap quick ingredients to add them instantly, or write freely. Enter your protein/carbs totals if you tracked them.</p>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="healthDate">Date</label>
+          <input type="date" id="healthDate" required />
+        </div>
+        <div class="field">
+          <label for="logProtein">Protein (g)</label>
+          <input type="number" id="logProtein" min="0" step="1" placeholder="e.g. 125" />
+        </div>
+        <div class="field">
+          <label for="logCarbs">Carbs (g)</label>
+          <input type="number" id="logCarbs" min="0" step="1" placeholder="e.g. 310" />
+        </div>
+        <div class="field">
+          <label for="sleepHours">Sleep (hours)</label>
+          <input type="number" id="sleepHours" min="0" max="24" step="0.5" placeholder="e.g. 8" />
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom: 1rem;">
+        <label for="foodNotes">Quick Ingredients (Click to Add)</label>
+        <div class="ingredients-group" aria-label="Quick food buttons">
+          <button type="button" class="ing-btn" data-food="Greek yogurt">+ Greek yogurt</button>
+          <button type="button" class="ing-btn" data-food="Banana">+ Banana</button>
+          <button type="button" class="ing-btn" data-food="Beans">+ Beans</button>
+          <button type="button" class="ing-btn" data-food="Rice">+ Rice</button>
+          <button type="button" class="ing-btn" data-food="Eggs">+ Eggs</button>
+          <button type="button" class="ing-btn" data-food="Milk">+ Milk</button>
+          <button type="button" class="ing-btn" data-food="Granola">+ Granola</button>
+          <button type="button" class="ing-btn" data-food="Honey">+ Honey</button>
+          <button type="button" class="ing-btn" data-food="Chicken">+ Chicken</button>
+          <button type="button" class="ing-btn" data-food="Potatoes">+ Potatoes</button>
+          <button type="button" class="ing-btn" data-food="Bread">+ Bread</button>
+          <button type="button" class="ing-btn" data-food="Whey protein shake">+ Whey protein shake</button>
+          <!-- 5 Extra Daily Foods -->
+          <button type="button" class="ing-btn extra" data-food="Sweet potato">+ Sweet potato</button>
+          <button type="button" class="ing-btn extra" data-food="Oats">+ Oats</button>
+          <button type="button" class="ing-btn extra" data-food="Avocado">+ Avocado</button>
+          <button type="button" class="ing-btn extra" data-food="Dates">+ Dates</button>
+          <button type="button" class="ing-btn extra" data-food="Weet-Bix">+ Weet-Bix</button>
+        </div>
+        <textarea id="foodNotes" placeholder="List your meals and ingredients freely...&#10;&#10;Example:&#10;Breakfast: Greek yogurt, granola, honey, banana&#10;Lunch: Chicken, rice, beans&#10;Post-swim: Whey protein shake, dates, milk"></textarea>
+      </div>
+
+      <div class="rpe-box">
+        <div class="rpe-header">
+          <label for="recoverySlider" style="margin:0;">Daily Energy &amp; Recovery (1–10)</label>
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <span class="rpe-tag" id="recoveryLabel">Good Recovery</span>
+            <div class="rpe-score-wrap">
+              <span class="rpe-number" id="recoveryValue">7</span>
+              <span style="font-size:0.85rem; color:var(--text-muted);">/ 10</span>
+            </div>
+          </div>
+        </div>
+        <input type="range" id="recoverySlider" min="1" max="10" step="1" value="7" />
+      </div>
+
+      <div class="field">
+        <label for="healthNotes">Recovery / Sleep / Digestion Notes (Optional)</label>
+        <textarea id="healthNotes" class="notes-box" placeholder="Write anything else about how you felt, sleep quality, cravings, or hydration..."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="reset" class="btn-secondary" id="clearHealthBtn">Clear Form</button>
+        <button type="submit" class="btn-primary">Save Health Log</button>
+      </div>
+    </form>
+
+    <!-- History -->
+    <section class="glass-panel" aria-label="Health Log History">
+      <div class="panel-head-row">
+        <div>
+          <h2 class="panel-title">Daily Health History</h2>
+          <p class="panel-desc">Saved automatically in your browser.</p>
+        </div>
+        <input type="text" id="searchHealth" style="max-width:250px;" placeholder="Search foods, dates, notes..." />
+      </div>
+      <div class="logs-list" id="healthLogsList"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="nutrition.js"></script>
+</body>
+</html>

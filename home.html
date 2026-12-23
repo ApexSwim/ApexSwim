@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Milan Arvind — Athlete &amp; Swimming Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="home.css"/>
+  
+</head>
+<body>
+
+  <canvas id="waterCanvas"></canvas>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">MA</span>
+        <span>Milan Arvind &bull; Swim Hub</span>
+      </a>
+      <div class="nav-links">
+        <a href="home.html" class="active">Home</a>
+        <a href="../DailySwimLog/log.html">Swimming</a>
+        <a href="../DailyGymLog/gym.html">Gym</a>
+        <a href="../Graph/graph.html">Graphs</a>
+        <a href="../NutritionLog/nutrition.html">Health</a>
+        <a href="../Meets/meets.html">Meets</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div>
+        <div class="badge">
+          <span class="dot"></span>
+          <span>Competitive Swimming Performance Hub</span>
+        </div>
+        <h1>Track Every Meter.<br />Drop Every Second.</h1>
+        <p class="hero-copy">
+          A dedicated training and racing command center built for competitive swimming—bringing daily pool sessions, strength work, recovery, live analytics, and championship race progression together in one place.
+        </p>
+        <div class="hero-actions">
+          <a href="../DailySwimLog/log.html" class="btn-primary">Log Today's Swim &rarr;</a>
+          <a href="../Graph/graph.html" class="btn-ghost">Open Analytics</a>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="Live Training Snapshot">
+        <div class="panel-kicker">
+          <span>Live Data Snapshot</span>
+          <span style="color: var(--emerald);">&#9679; Auto-Synced</span>
+        </div>
+        <div class="live-grid">
+          <div class="live-tile">
+            <div class="live-label">Meters Logged</div>
+            <div class="live-val" id="snapMeters" style="color: var(--cyan);">0 m</div>
+          </div>
+          <div class="live-tile">
+            <div class="live-label">Swim Sessions</div>
+            <div class="live-val" id="snapSessions">0</div>
+          </div>
+          <div class="live-tile">
+            <div class="live-label">Completed Meets</div>
+            <div class="live-val" id="snapMeets" style="color: #d8b4fe;">0</div>
+          </div>
+          <div class="live-tile">
+            <div class="live-label">All-Time PBs</div>
+            <div class="live-val" id="snapPbs" style="color: var(--gold);">0</div>
+          </div>
+        </div>
+        <div class="focus-bar">
+          <span>Primary Focus: <strong>Backstroke &amp; Distance Free</strong></span>
+          <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700;">50m / 100m</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Animated Swimmer Lane -->
+    <section class="pool-section" aria-label="Interactive Swimming Lane">
+      <div class="pool-card" id="poolCard" title="Click to toggle Cruise / Race Pace">
+        <div class="pool-caustics"></div>
+        <div class="lane-rope top"><div class="rope-track"></div></div>
+        <div class="pool-hud">
+          <span class="pool-tag" id="paceModeLabel">Mode: Cruise Pace (Click Lane to Sprint)</span>
+          <span class="pool-tag">25m / 50m Flow</span>
+        </div>
+        <div class="swimmer-track">
+          <div class="wake"></div>
+          <svg class="swimmer-svg" viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Legs -->
+            <path class="leg-kick-1" d="M34 26 L6 21" stroke="#00e5ff" stroke-width="6" stroke-linecap="round" />
+            <path class="leg-kick-2" d="M34 32 L5 37" stroke="#00a8ff" stroke-width="6" stroke-linecap="round" />
+            <!-- Torso -->
+            <path d="M32 29 C45 20, 62 20, 74 28 C62 37, 45 37, 32 29Z" fill="url(#bodyGrad)" />
+            <!-- Head + Cap + Goggles -->
+            <circle cx="84" cy="29" r="9" fill="#00e5ff" />
+            <path d="M84 20 C90 20, 93 24, 93 29 C93 34, 90 38, 84 38 C87 34, 87 24, 84 20Z" fill="#041326" opacity="0.65" />
+            <rect x="88" y="25" width="5" height="8" rx="2" fill="#00f5a0" />
+            <!-- Rotating Freestyle Arm -->
+            <g class="arm-stroke">
+              <path d="M64 28 L88 12" stroke="#7ceeff" stroke-width="5.5" stroke-linecap="round" />
+              <circle cx="89" cy="12" r="3" fill="#ffffff" />
+            </g>
+            <defs>
+              <linearGradient id="bodyGrad" x1="32" y1="29" x2="74" y2="29" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0077ff" />
+                <stop offset="1" stop-color="#00f5a0" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="lane-rope bottom"><div class="rope-track"></div></div>
+      </div>
+    </section>
+
+    <!-- 5 Connected Portals -->
+    <div class="section-head">
+      <div>
+        <h2>Training &amp; Performance Portals</h2>
+        <p>Jump straight into any module. Every page shares your saved data locally in your browser.</p>
+      </div>
+    </div>
+
+    <section class="portals-grid" aria-label="Dashboard Navigation Portals">
+      <a href="../DailySwimLog/log.html" class="portal-card featured" style="--accent: #00e5ff; --accent-soft: rgba(0,229,255,0.16);">
+        <div class="portal-top">
+          <span class="portal-num">01 &bull; POOL</span>
+          <span class="portal-arrow">&nearr;</span>
+        </div>
+        <div>
+          <h3>Daily Swimming Log</h3>
+          <p>Record pool meters, main sets, stroke focus, and daily fatigue ratings. Feeds directly into your weekly volume and combo charts.</p>
+        </div>
+      </a>
+
+      <a href="../Meets/meets.html" class="portal-card" style="--accent: #a855f7; --accent-soft: rgba(168,85,247,0.18);">
+        <div class="portal-top">
+          <span class="portal-num">02 &bull; RACING</span>
+          <span class="portal-arrow">&nearr;</span>
+        </div>
+        <div>
+          <h3>Meets &amp; PBs</h3>
+          <p>Plan upcoming championships, set aim/goal times, log completed races, and automatically detect all-time personal bests.</p>
+        </div>
+      </a>
+
+      <a href="../Graph/graph.html" class="portal-card" style="--accent: #00f5a0; --accent-soft: rgba(0,245,160,0.16);">
+        <div class="portal-top">
+          <span class="portal-num">03 &bull; DATA</span>
+          <span class="portal-arrow">&nearr;</span>
+        </div>
+        <div>
+          <h3>Graphs &amp; Analytics</h3>
+          <p>Weekly bar charts, stroke percentage donut, fatigue vs. meters combo chart, inverted race progression, and automatic FINA points.</p>
+        </div>
+      </a>
+
+      <a href="../DailyGymLog/gym.html" class="portal-card" style="--accent: #ffb800; --accent-soft: rgba(255,184,0,0.16);">
+        <div class="portal-top">
+          <span class="portal-num">04 &bull; STRENGTH</span>
+          <span class="portal-arrow">&nearr;</span>
+        </div>
+        <div>
+          <h3>Gym &amp; Dryland</h3>
+          <p>Track strength, pull-ups, hypertrophy sessions, and dryland work designed to boost underwater kick and sprint power.</p>
+        </div>
+      </a>
+
+      <a href="../NutritionLog/nutrition.html" class="portal-card" style="--accent: #ff5c77; --accent-soft: rgba(255,92,119,0.16);">
+        <div class="portal-top">
+          <span class="portal-num">05 &bull; RECOVERY</span>
+          <span class="portal-arrow">&nearr;</span>
+        </div>
+        <div>
+          <h3>Health &amp; Recovery</h3>
+          <p>Monitor sleep, hydration, nutrition, and soreness so heavy pool volume stays sustainable before peak meets.</p>
+        </div>
+      </a>
+    </section>
+
+    <!-- Interactive Split Pace Calculator + About -->
+    <section class="bottom-grid">
+      <div class="glass-box">
+        <div class="panel-kicker" style="margin-bottom:0.35rem;">Interactive Tool</div>
+        <h2 style="font-family:'Space Grotesk',sans-serif; font-size:1.35rem; margin-bottom:0.25rem;">Target Split Pace Calculator</h2>
+        <p style="font-size:0.86rem; color:var(--text-muted);">Enter a race distance and goal time (e.g. <strong>1:04.00</strong> or <strong>29.00</strong>) to preview your target splits.</p>
+
+        <div class="calc-controls">
+          <div class="field">
+            <label for="calcDist">Race Distance</label>
+            <select id="calcDist">
+              <option value="50">50m</option>
+              <option value="100" selected>100m</option>
+              <option value="200">200m</option>
+              <option value="400">400m</option>
+              <option value="800">800m</option>
+              <option value="1500">1500m</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="calcTime">Goal Time</label>
+            <input type="text" id="calcTime" value="1:04.00" placeholder="e.g. 1:04.00" />
+          </div>
+          <button type="button" class="calc-btn" id="calcBtn">Calculate</button>
+        </div>
+
+        <div class="pace-results">
+          <div class="pace-pill">
+            <span>Per 25m</span>
+            <strong id="split25">16.00s</strong>
+          </div>
+          <div class="pace-pill">
+            <span>Per 50m</span>
+            <strong id="split50">32.00s</strong>
+          </div>
+          <div class="pace-pill">
+            <span>Per 100m</span>
+            <strong id="split100">1:04.00</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-box">
+        <div class="panel-kicker" style="margin-bottom:0.35rem; color: var(--purple);">About This Website</div>
+        <h2 style="font-family:'Space Grotesk',sans-serif; font-size:1.35rem; margin-bottom:0.25rem;">Built for Consistency &amp; Speed</h2>
+        <p style="font-size:0.86rem; color:var(--text-muted);">Everything runs fast and privately in your browser using <code>localStorage</code>—no sign-ups or clunky spreadsheets.</p>
+
+        <div class="about-list">
+          <div class="about-item">
+            <div class="about-dot"></div>
+            <div>
+              <strong>Connected Data Flow</strong>
+              <span>Logs from Swimming and Meets automatically power your charts, PBs, and FINA points.</span>
+            </div>
+          </div>
+          <div class="about-item">
+            <div class="about-dot" style="background: var(--emerald); box-shadow: 0 0 10px var(--emerald);"></div>
+            <div>
+              <strong>Meet-Ready Goal Tracking</strong>
+              <span>Compare seed times, target goals, and final swam times side by side at every gala.</span>
+            </div>
+          </div>
+          <div class="about-item">
+            <div class="about-dot" style="background: var(--gold); box-shadow: 0 0 10px var(--gold);"></div>
+            <div>
+              <strong>Mobile &amp; Desktop Ready</strong>
+              <span>Designed to work cleanly on phones at the pool deck and full screens at home.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Milan Arvind &bull; Competitive Swimming &amp; Performance Dashboard &bull; Powered locally in your browser
+    </footer>
+  </main>
+  <script src="home.js"></script>
+</body>
+</html>

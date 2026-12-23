@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Graphs &amp; Analytics — Milan Arvind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="graph.css"/>
+  
+</head>
+<body>
+
+  <canvas id="waterCanvas"></canvas>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <main class="container">
+    <header class="page-header">
+      <div>
+        <div class="badge">
+          <span class="dot"></span>
+          <span>03 &bull; Performance Analytics</span>
+        </div>
+        <h1>Graphs &amp; Analytics</h1>
+        <p class="subtitle">Weekly volume, stroke split, fatigue correlation, inverted race progression, and automatic FINA points.</p>
+      </div>
+    </header>
+
+    <div class="demo-banner" id="demoBanner" style="display:none;">
+      <span id="demoBannerText">No saved logs found yet in your browser. Showing preview sample data so every chart works right away.</span>
+      <button type="button" id="toggleDemoBtn">Refresh from Saved Logs</button>
+    </div>
+
+    <!-- Top Summary Strip -->
+    <section class="summary-strip" aria-label="Analytics Summary">
+      <div class="stat-pill">
+        <div class="stat-label">Total Meters Logged</div>
+        <div class="stat-value" id="kpiMeters" style="color: var(--cyan);">0 m</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-label">Avg Daily Fatigue</div>
+        <div class="stat-value" id="kpiFatigue" style="color: var(--amber);">&mdash;</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-label">Top Stroke Share</div>
+        <div class="stat-value" id="kpiTopStroke" style="color: var(--emerald);">&mdash;</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-label">Best FINA Points</div>
+        <div class="stat-value" id="kpiBestFina" style="color: #d8b4fe;">&mdash;</div>
+      </div>
+    </section>
+
+    <!-- Row 1: Weekly Meters Bar + Stroke Breakdown Donut -->
+    <div class="charts-grid-2">
+      <section class="glass-panel">
+        <div class="panel-head-row">
+          <div>
+            <h2 class="panel-title">Weekly Total Meters</h2>
+            <p class="panel-desc">Total pool meters swam each week from your daily swimming logs.</p>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="weeklyMetersChart"></canvas>
+        </div>
+      </section>
+
+      <section class="glass-panel">
+        <div class="panel-head-row">
+          <div>
+            <h2 class="panel-title">Stroke Distribution (%)</h2>
+            <p class="panel-desc">Share of meters across Back, Free, Breast, Fly &amp; IM.</p>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="strokeDonutChart"></canvas>
+        </div>
+      </section>
+    </div>
+
+    <!-- Row 2: Dual-Axis Combo Chart -->
+    <section class="glass-panel">
+      <div class="panel-head-row">
+        <div>
+          <h2 class="panel-title">Daily Meters vs. Fatigue Level</h2>
+          <p class="panel-desc">Bars show meters swam (left axis); line shows how tired you felt from 1–10 (right axis).</p>
+        </div>
+      </div>
+      <div class="chart-box tall">
+        <canvas id="comboChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Row 3: Race Time Progression (Inverted Y-Axis) -->
+    <section class="glass-panel">
+      <div class="panel-head-row">
+        <div>
+          <h2 class="panel-title">Race Time Progression</h2>
+          <p class="panel-desc">Pulled from your completed meets. Y-axis is inverted so faster times sit at the top.</p>
+        </div>
+        <select id="eventDropdown" aria-label="Choose Swimming Event"></select>
+      </div>
+      <div class="chart-box tall">
+        <canvas id="raceLineChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Row 4: Automatic FINA / World Aquatics Points Table -->
+    <section class="glass-panel">
+      <div class="panel-head-row">
+        <div>
+          <h2 class="panel-title">FINA / World Aquatics Points</h2>
+          <p class="panel-desc">Calculated automatically from your fastest times in the Meets &amp; PBs page using the cubic base-time formula.</p>
+        </div>
+      </div>
+      <div class="table-wrap" id="finaTableWrap"></div>
+    </section>
+  </main>
+  <script src="graph.js"></script>
+</body>
+</html>

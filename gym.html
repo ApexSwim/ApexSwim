@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gym &amp; Strength Log — Milan Arvind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="gym.css"/>
+  
+</head>
+<body>
+
+  <canvas id="waterCanvas"></canvas>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <main class="container">
+    <header class="page-header">
+      <div>
+        <div class="badge">
+          <span class="dot"></span>
+          <span>02 &bull; Strength &amp; Dryland Log</span>
+        </div>
+        <h1>Gym Training</h1>
+        <p class="subtitle">Weekly split overview, automatic PR updates, free-form workout notes, and missed-day tracking.</p>
+      </div>
+    </header>
+
+    <!-- Weekly Split & Today's Focus + Missed Day Button -->
+    <section class="split-showcase" aria-label="Weekly Training Split">
+      <div class="today-banner">
+        <div>
+          <div class="today-kicker" id="todayDateLabel">Today's Split</div>
+          <div class="today-focus" id="todaySplitTitle">Loading...</div>
+        </div>
+        <button type="button" class="missed-btn" id="logMissedBtn" title="Log that you missed today's gym session">
+          <span>&#10005;</span>
+          <span>Missed Gym Today</span>
+        </button>
+      </div>
+
+      <div class="week-grid" id="weekGrid">
+        <div class="day-chip" data-day="1">
+          <div class="day-name"><span>Monday</span></div>
+          <div class="day-split">Lower Body</div>
+        </div>
+        <div class="day-chip" data-day="2">
+          <div class="day-name"><span>Tuesday</span></div>
+          <div class="day-split">Upper Body (Back &amp; Biceps)</div>
+        </div>
+        <div class="day-chip" data-day="3">
+          <div class="day-name"><span>Wednesday</span></div>
+          <div class="day-split">Core &amp; Mobility</div>
+        </div>
+        <div class="day-chip" data-day="4">
+          <div class="day-name"><span>Thursday</span></div>
+          <div class="day-split">Lower Body</div>
+        </div>
+        <div class="day-chip" data-day="5">
+          <div class="day-name"><span>Friday</span></div>
+          <div class="day-split">Upper Body (Chest &amp; Triceps)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Strip -->
+    <section class="summary-strip" aria-label="Gym Summary">
+      <div class="stat-pill">
+        <div class="stat-label">Completed Sessions</div>
+        <div class="stat-value" id="completedCount">0</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-label">Missed Sessions</div>
+        <div class="stat-value" id="missedCount" style="color: #ff8fa3;">0</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-label">Tracked PRs</div>
+        <div class="stat-value" id="prCount" style="color: var(--amber);">0</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-label">Avg Effort (1–10)</div>
+        <div class="stat-value" id="avgGymRpe">&mdash;</div>
+      </div>
+    </section>
+
+    <!-- Live Personal Records (PRs) Tracker -->
+    <section class="glass-panel" aria-label="Personal Records">
+      <h2 class="panel-title">Personal Records (Auto-Updated from Logs)</h2>
+      <p class="panel-desc">Write lifts with weights in your session notes (e.g., <code>Squat 100kg x 5</code>, <code>Bench 70kg</code>, <code>Lat Pulldown 65kg</code>, <code>Pull-ups +10kg</code>) and new highs update automatically.</p>
+      <div class="pr-grid" id="prGrid">
+        <div class="empty-state" style="grid-column: 1 / -1; padding: 1.2rem;">
+          No PRs detected yet. Log a workout with weights (like <code>Squat 90kg</code> or <code>Bench Press 60kg</code>) to start tracking PRs automatically.
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Gym Log Form -->
+    <form class="glass-panel" id="gymForm">
+      <h2 class="panel-title">Log Today's Gym Session</h2>
+      <p class="panel-desc">Pick your date and split focus, write your sets freely, rate the session, and save.</p>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="gymDate">Date</label>
+          <input type="date" id="gymDate" required />
+        </div>
+
+        <div class="field">
+          <label for="splitSelect">Split Focus</label>
+          <select id="splitSelect">
+            <option value="Lower Body">Lower Body</option>
+            <option value="Upper Body (Back & Biceps)">Upper Body (Back &amp; Biceps)</option>
+            <option value="Core & Mobility">Core &amp; Mobility</option>
+            <option value="Upper Body (Chest & Triceps)">Upper Body (Chest &amp; Triceps)</option>
+            <option value="Custom / Extra Session">Custom / Extra Session</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sessionTime">Time / Duration</label>
+          <input type="text" id="sessionTime" placeholder="e.g. 17:00 (70 min)" />
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom: 1.4rem;">
+        <label for="workoutNotes">What I Did Today (Free Writing)</label>
+        <div class="quick-tags" aria-label="Quick exercise starters">
+          <button type="button" class="chip-btn" data-insert="Warm-up & Mobility: ">+ Warm-up</button>
+          <button type="button" class="chip-btn" data-insert="Back Squat: ">+ Back Squat</button>
+          <button type="button" class="chip-btn" data-insert="Romanian Deadlift: ">+ RDL</button>
+          <button type="button" class="chip-btn" data-insert="Lat Pulldown: ">+ Lat Pulldown</button>
+          <button type="button" class="chip-btn" data-insert="Barbell Row: ">+ Barbell Row</button>
+          <button type="button" class="chip-btn" data-insert="Bicep Curl: ">+ Bicep Curl</button>
+          <button type="button" class="chip-btn" data-insert="Bench Press: ">+ Bench Press</button>
+          <button type="button" class="chip-btn" data-insert="Tricep Pushdown: ">+ Tricep Pushdown</button>
+          <button type="button" class="chip-btn" data-insert="Core / L-Sit: ">+ Core</button>
+        </div>
+        <textarea id="workoutNotes" placeholder="Write your exercises, sets, reps, and weights freely...&#10;&#10;Example:&#10;Back Squat: 4x6 @ 95kg&#10;Bulgarian Split Squat: 3x8 @ 24kg&#10;Weighted Decline Sit-ups: 3x15 @ 10kg"></textarea>
+        <div class="pr-tip">Tip: Include weights like <code>80kg</code> or <code>185lbs</code> next to exercise names so the PR board automatically spots and updates your bests.</div>
+      </div>
+
+      <h2 class="panel-title">How I Felt &amp; Session Effort</h2>
+      <p class="panel-desc">Rate how tough the gym session was (1–10) and write freely about your strength, energy, or soreness.</p>
+
+      <div class="rpe-box">
+        <div class="rpe-header">
+          <label for="effortSlider" style="margin:0;">Effort &amp; Fatigue (1–10)</label>
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <span class="rpe-tag" id="effortLabel">Solid Working Set</span>
+            <div class="rpe-score-wrap">
+              <span class="rpe-number" id="effortValue">6</span>
+              <span class="rpe-outof">/ 10</span>
+            </div>
+          </div>
+        </div>
+        <input type="range" id="effortSlider" min="1" max="10" step="1" value="6" />
+        <div class="scale-ticks">
+          <span>1 (Light)</span>
+          <span>3</span>
+          <span>5 (Moderate)</span>
+          <span>7</span>
+          <span>9</span>
+          <span>10 (Max / Crushed)</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Quick Vibe Tags (Optional)</label>
+        <div class="feel-tags" id="gymFeelTags">
+          <button type="button" class="feel-pill" data-feel="Felt strong">Felt strong</button>
+          <button type="button" class="feel-pill" data-feel="Good pump">Good pump</button>
+          <button type="button" class="feel-pill" data-feel="Legs heavy from pool">Legs heavy from pool</button>
+          <button type="button" class="feel-pill" data-feel="Explosive power">Explosive power</button>
+          <button type="button" class="feel-pill" data-feel="Low energy">Low energy</button>
+          <button type="button" class="feel-pill" data-feel="Great focus">Great focus</button>
+          <button type="button" class="feel-pill" data-feel="Sore">Sore</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="gymFeelingNotes">How I Felt (Free Writing)</label>
+        <textarea id="gymFeelingNotes" class="feeling-box" placeholder="Write freely about how you felt during and after the gym—strength levels, joints, pump, or swim carryover..."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="reset" class="btn-secondary" id="clearGymBtn">Clear Form</button>
+        <button type="submit" class="btn-primary">Save Gym Log</button>
+      </div>
+    </form>
+
+    <!-- Logged Sessions & Missed Days History -->
+    <section class="glass-panel" aria-label="Gym History">
+      <div class="history-top">
+        <div>
+          <h2 class="panel-title">Gym History &amp; Missed Days</h2>
+          <p class="panel-desc" style="margin-bottom:0;">All completed workouts and logged missed sessions saved locally.</p>
+        </div>
+        <div class="filter-row">
+          <select id="filterType" style="width:auto;">
+            <option value="all">All Logs</option>
+            <option value="completed">Completed Only</option>
+            <option value="missed">Missed Only</option>
+          </select>
+          <input type="text" id="searchGymLogs" class="search-box" placeholder="Search lifts, dates, notes..." />
+        </div>
+      </div>
+      <div class="logs-list" id="gymLogsList"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="gym.js"></script>
+</body>
+</html>

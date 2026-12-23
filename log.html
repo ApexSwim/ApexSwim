@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Swimming Log — Milan Arvind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="log.css"/>
+
+</head>
+<body>
+
+  <canvas id="waterCanvas"></canvas>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <main class="container">
+    <header class="page-header">
+      <div>
+        <div class="badge">
+          <span class="dot"></span>
+          <span>01 &bull; Pool Training Log</span>
+        </div>
+        <h1>Daily Swimming</h1>
+        <p class="subtitle">Write your sets freely, enter your total meters, and log how hard the session felt.</p>
+      </div>
+    </header>
+
+    <!-- Quick Totals Strip -->
+    <section class="summary-strip" aria-label="Training Summary">
+      <div class="stat-pill">
+        <div class="stat-label">Logged Sessions</div>
+        <div class="stat-value" id="totalSessionsCount">0</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-label">Cumulative Meters</div>
+        <div class="stat-value" id="totalMetersCount">0 <span>m</span></div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-label">Average Hardness (1–10)</div>
+        <div class="stat-value" id="avgRpeCount">&mdash;</div>
+      </div>
+    </section>
+
+    <!-- Main Log Form -->
+    <form class="glass-panel" id="swimForm">
+      <h2 class="panel-title">Today's Pool Session</h2>
+      <p class="panel-desc">Enter your session details, type out sets &amp; times however you like, and write your own total meters.</p>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="swimDate">Date</label>
+          <input type="date" id="swimDate" required />
+        </div>
+
+        <div class="field">
+          <label for="sessionWindow">Session / Time Went</label>
+          <input type="text" id="sessionWindow" placeholder="e.g. AM 06:00 or PM 16:30" />
+        </div>
+
+        <div class="field">
+          <label for="poolCourse">Pool Length</label>
+          <select id="poolCourse">
+            <option value="50m">50m Long Course</option>
+            <option value="25m">25m Short Course</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="totalMeters">Total Meters (Manual)</label>
+          <input type="number" id="totalMeters" class="meters-input" min="0" step="1" placeholder="e.g. 4200" />
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom: 1.4rem;">
+        <label for="setsNotes">Sets, Intervals &amp; Times (Free Writing)</label>
+        <div class="quick-tags" aria-label="Quick section helpers">
+          <button type="button" class="chip-btn" data-insert="Warm-up: ">+ Warm-up</button>
+          <button type="button" class="chip-btn" data-insert="Kick: ">+ Kick</button>
+          <button type="button" class="chip-btn" data-insert="Pull: ">+ Pull</button>
+          <button type="button" class="chip-btn" data-insert="Main Set: ">+ Main Set</button>
+          <button type="button" class="chip-btn" data-insert="Pace / Race: ">+ Pace / Race</button>
+          <button type="button" class="chip-btn" data-insert="Swim Down: ">+ Swim Down</button>
+        </div>
+        <textarea id="setsNotes" placeholder="Write everything you did in the water today—sets, intervals, send-offs, splits, equipment, or times...&#10;&#10;Example:&#10;Warm-up: 600 mixed&#10;Main Set: 8x100 @ 1:25 (desc 1-4, 5-8)&#10;Swim Down: 300 easy"></textarea>
+      </div>
+
+      <h2 class="panel-title">Session Feedback &amp; How You Felt</h2>
+      <p class="panel-desc">Rate how hard and tiring the session was on a 1–10 scale, then write freely about how your body and mind felt.</p>
+
+      <div class="rpe-box">
+        <div class="rpe-header">
+          <label for="hardnessSlider" style="margin:0;">Hardness &amp; Fatigue Scale</label>
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <span class="rpe-tag" id="rpeLabel">Moderate</span>
+            <div class="rpe-score-wrap">
+              <span class="rpe-number" id="rpeValue">6</span>
+              <span class="rpe-outof">/ 10</span>
+            </div>
+          </div>
+        </div>
+        <input type="range" id="hardnessSlider" min="1" max="10" step="1" value="6" />
+        <div class="scale-ticks">
+          <span>1 (Very Easy)</span>
+          <span>3</span>
+          <span>5 (Moderate)</span>
+          <span>7</span>
+          <span>9</span>
+          <span>10 (Max / Exhausted)</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Quick Feel Tags (Optional)</label>
+        <div class="feel-tags" id="feelTags">
+          <button type="button" class="feel-pill" data-feel="Strong catch">Strong catch</button>
+          <button type="button" class="feel-pill" data-feel="Heavy arms">Heavy arms</button>
+          <button type="button" class="feel-pill" data-feel="Great tempo">Great tempo</button>
+          <button type="button" class="feel-pill" data-feel="Tired legs">Tired legs</button>
+          <button type="button" class="feel-pill" data-feel="Fast turns">Fast turns</button>
+          <button type="button" class="feel-pill" data-feel="Low energy">Low energy</button>
+          <button type="button" class="feel-pill" data-feel="Locked in">Locked in</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="feelingNotes">How I Felt (Free Writing)</label>
+        <textarea id="feelingNotes" class="feeling-box" placeholder="Write freely about how tiring it was, how the water felt, shoulder/leg fatigue, focus, or anything else..."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="reset" class="btn-secondary" id="clearBtn">Clear Form</button>
+        <button type="submit" class="btn-primary">Save Swim Log</button>
+      </div>
+    </form>
+
+    <!-- Saved Logs History -->
+    <section class="glass-panel" aria-label="Logged Sessions History">
+      <div class="history-top">
+        <div>
+          <h2 class="panel-title">Logged Sessions</h2>
+          <p class="panel-desc" style="margin-bottom:0;">Saved automatically in your browser.</p>
+        </div>
+        <input type="text" id="searchLogs" class="search-box" placeholder="Search sets, dates, notes..." />
+      </div>
+      <div class="logs-list" id="logsList"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+    <script src="log.js"></script>
+</body>
+</html>
